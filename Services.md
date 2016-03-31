@@ -1,8 +1,23 @@
-As previously shown in [modules](https://github.com/epnoi/epnoi/wiki/Modules) section, the **epnoi** system has been designed following the basic principles of the *Microservices Architecture pattern*. The main purpose here is not only to have multiple public services, but also to allow building a ***scalable system*** in a ***scalable way***.
+![architecture](https://dl.dropboxusercontent.com/u/299257/epnoi/images/epnoi-system.png)
 
-From the *scalable way* point of view, [modules](https://github.com/epnoi/epnoi/wiki/Modules) and [services](https://github.com/epnoi/epnoi/wiki/Services) are developed and deployed independently of one another. Each of them has its own life-cycle and could be running in an isolated environment, i.e. classpath.
+Actually, **epnoi** is composed by the following modules :
+- **[api](https://github.com/librairy/explorer/wiki/Service-Api)**: deploy a web interface to allow users to do operations on the system
+- **[hoarder](https://github.com/librairy/explorer/wiki/Service-Hoarder)**: download documents to be added to the system
+- **[harvester](https://github.com/librairy/explorer/wiki/Service-Harvester)**: extract text and meta-information from them
+- **[learner](https://github.com/librairy/explorer/wiki/Service-Learner)**: identify relevant terms and relations as well as create ontologies from the text
+- **[modeler](https://github.com/librairy/explorer/wiki/Service-Modeler)**: create internal models to represent and categorize them
+- **[comparator](https://github.com/librairy/explorer/wiki/Service-Comparator)**: measure the similarity between them according to the model created
 
-From the *scalable system* point of view, the architecture is designed applying the [Scale Cube](http://microservices.io/articles/scalecube.html) model. It enables the *x-axis scaling*, i.e. running multiple copies of an [module](https://github.com/epnoi/epnoi/wiki/Modules) or a [service](https://github.com/epnoi/epnoi/wiki/Services), the *y-axis scaling*, i.e. decomposing the system into [modules](https://github.com/epnoi/epnoi/wiki/Modules) and [service](https://github.com/epnoi/epnoi/wiki/Services), and the *z-axis scaling*, i.e. running multiple instances of a global [installation](https://github.com/epnoi/epnoi/wiki/Installation) with different corpus each of them.
+Each of them has a different purpose and works on parallel with the rest.
+
+
+## Design principles
+
+The system has been designed following the basic principles of the *Microservices Architecture pattern*. The main purpose here is not only to have multiple public services, but also to allow building a ***scalable system*** in a ***scalable way***.
+
+From the *scalable way* point of view, [services](https://github.com/librairy/explorer/wiki/Services) are developed and deployed independently of one another. Each of them has its own life-cycle and could be running in an isolated environment.
+
+From the *scalable system* point of view, the architecture is designed applying the [Scale Cube](http://microservices.io/articles/scalecube.html) model. It enables the *x-axis scaling*, i.e. running multiple copies of an [service](https://github.com/librairy/explorer/wiki/Services), the *y-axis scaling*, i.e. decomposing the system into [service](https://github.com/librairy/explorer/wiki/Services), and the *z-axis scaling*, i.e. running multiple instances of a [deployment](https://github.com/librairy/explorer/wiki/Installation) with different corpus each of them.
 
 ![service-types](https://dl.dropboxusercontent.com/u/299257/epnoi/images/epnoi-service-type.png)
 
